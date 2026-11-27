@@ -15,7 +15,7 @@
 			"eventType": "variable",
 			"name": "InvCols",
 			"type": "number",
-			"initialValue": "5",
+			"initialValue": "9",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -25,7 +25,7 @@
 			"eventType": "variable",
 			"name": "SlotSize",
 			"type": "number",
-			"initialValue": "40",
+			"initialValue": "64",
 			"comment": "",
 			"isStatic": false,
 			"isConstant": false,
@@ -50,6 +50,86 @@
 			"isStatic": false,
 			"isConstant": false,
 			"sid": 855125165325534
+		},
+		{
+			"eventType": "variable",
+			"name": "InvSelectedSlot",
+			"type": "number",
+			"initialValue": "-1",
+			"comment": "-1 means no items are selected",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 402411571935420
+		},
+		{
+			"eventType": "variable",
+			"name": "InvSelectedItemID",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 643935985288299
+		},
+		{
+			"eventType": "variable",
+			"name": "InvSelectedQty",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 837011796418601
+		},
+		{
+			"eventType": "variable",
+			"name": "InvSelectedName",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 578909503897396
+		},
+		{
+			"eventType": "variable",
+			"name": "InvSelectedCategory",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 797071106072041
+		},
+		{
+			"eventType": "variable",
+			"name": "InvSelectedRarity",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 941480287101677
+		},
+		{
+			"eventType": "variable",
+			"name": "InvSelectedDescription",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 861618002630832
+		},
+		{
+			"eventType": "variable",
+			"name": "InvSelectedValue",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 245676526766770
 		},
 		{
 			"eventType": "block",
@@ -82,10 +162,10 @@
 				{
 					"id": "set-value",
 					"objectClass": "Inv",
-					"sid": 148571792276559,
+					"sid": 266884862814773,
 					"parameters": {
 						"path": "\"capacity\"",
-						"value": "20"
+						"value": "40"
 					}
 				},
 				{
@@ -1206,11 +1286,11 @@
 										{
 											"id": "create-object",
 											"objectClass": "System",
-											"sid": 748897379918810,
+											"sid": 303734504847527,
 											"parameters": {
 												"object-to-create": "InventoryQtyText",
 												"layer": "7",
-												"x": "PosX + SlotSize / 2 - 4",
+												"x": "PosX + SlotSize / 2 - 24",
 												"y": "PosY + SlotSize / 2 - 4",
 												"create-hierarchy": false,
 												"template-name": "\"\""
@@ -1239,6 +1319,17 @@
 							]
 						}
 					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"callFunction": "UpdateSelection",
+							"sid": 688119237773263
+						}
+					],
+					"sid": 601841348926233
 				}
 			]
 		},
@@ -1316,6 +1407,426 @@
 				}
 			],
 			"sid": 363781446996300
+		},
+		{
+			"functionName": "SelectSlot",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Slot",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 419446603856692
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 775859866508850,
+					"parameters": {
+						"variable": "InvSelectedSlot",
+						"value": "Slot"
+					}
+				},
+				{
+					"callFunction": "UpdateSelection",
+					"sid": 642771077181691
+				},
+				{
+					"id": "log",
+					"objectClass": "Browser",
+					"sid": 629720158357991,
+					"parameters": {
+						"type": "log",
+						"message": "\"Selected: \" & InvSelectedName & \" x\" & InvSelectedQty & \" (\" & InvSelectedCategory & \", \" & InvSelectedRarity & \")\""
+					}
+				}
+			],
+			"sid": 312234178946160
+		},
+		{
+			"functionName": "UpdateSelection",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 519619893799647,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "sub event of 40"
+				},
+				{
+					"eventType": "variable",
+					"name": "Valid",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 121458192743949
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 706824230764196,
+							"parameters": {
+								"first-value": "InvSelectedSlot",
+								"comparison": 5,
+								"second-value": "0"
+							}
+						},
+						{
+							"id": "has-key",
+							"objectClass": "Inv",
+							"sid": 559302607046038,
+							"parameters": {
+								"path": "\"slots.s\" & InvSelectedSlot"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 321916009633964,
+							"parameters": {
+								"variable": "Valid",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 282001991880573
+				},
+				{
+					"eventType": "comment",
+					"text": "sub event of 40"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 537622485256932,
+							"parameters": {
+								"first-value": "Valid",
+								"comparison": 0,
+								"second-value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 957590882120123,
+							"parameters": {
+								"variable": "InvSelectedItemID",
+								"value": "Inv.Get(\"slots.s\" & InvSelectedSlot & \".id\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 741645738516981,
+							"parameters": {
+								"variable": "InvSelectedQty",
+								"value": "Inv.Get(\"slots.s\" & InvSelectedSlot & \".qty\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 738412065341598,
+							"parameters": {
+								"variable": "InvSelectedName",
+								"value": "Functions.GetItemField(InvSelectedItemID, \"name\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 603209771849125,
+							"parameters": {
+								"variable": "InvSelectedCategory",
+								"value": "Functions.GetItemField(InvSelectedItemID, \"category\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 837474668513233,
+							"parameters": {
+								"variable": "InvSelectedRarity",
+								"value": "Functions.GetItemField(InvSelectedItemID, \"rarity\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 896404439370358,
+							"parameters": {
+								"variable": "InvSelectedDescription",
+								"value": "Functions.GetItemField(InvSelectedItemID, \"description\")"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 567551682104969,
+							"parameters": {
+								"variable": "InvSelectedValue",
+								"value": "Functions.GetItemField(InvSelectedItemID, \"value\")"
+							}
+						}
+					],
+					"sid": 931991688134201,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "sub event of 42"
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "InventoryItem",
+									"sid": 689551869956696,
+									"parameters": {
+										"instance-variable": "SlotIndex",
+										"comparison": 0,
+										"value": "InvSelectedSlot"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-position",
+									"objectClass": "ItemSelectionSquare",
+									"sid": 391592413603513,
+									"parameters": {
+										"x": "InventoryItem.X",
+										"y": "InventoryItem.Y"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "ItemSelectionSquare",
+									"sid": 873071267528411,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "move-to-top",
+									"objectClass": "ItemSelectionSquare",
+									"sid": 587781404420643
+								}
+							],
+							"sid": 734669431227696
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "sub event of 40"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 194126448970632,
+							"parameters": {
+								"first-value": "Valid",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "ClearSelection",
+							"sid": 764089649337410
+						}
+					],
+					"sid": 189898330090715
+				}
+			]
+		},
+		{
+			"functionName": "ClearSelection",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 285692711080798,
+					"parameters": {
+						"variable": "InvSelectedSlot",
+						"value": "-1"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 269120681279887,
+					"parameters": {
+						"variable": "InvSelectedItemID",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 632465026963317,
+					"parameters": {
+						"variable": "InvSelectedQty",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 472848953654805,
+					"parameters": {
+						"variable": "InvSelectedName",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 922379650126293,
+					"parameters": {
+						"variable": "InvSelectedCategory",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 862788223284791,
+					"parameters": {
+						"variable": "InvSelectedRarity",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 556606709898336,
+					"parameters": {
+						"variable": "InvSelectedDescription",
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 527640373420667,
+					"parameters": {
+						"variable": "InvSelectedValue",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "ItemSelectionSquare",
+					"sid": 994897827776909,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 970529704515483
+		},
+		{
+			"eventType": "comment",
+			"text": "TODO: This trigger twice, put a condition here regarding player's device. because if it is left like this then itll trigger twice for pc player"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 140076120513760,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "InventoryItem"
+					}
+				},
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 936854874308759,
+					"parameters": {
+						"object": "InventoryItem"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 270659943956350,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "sub event of 46"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 860021887277355,
+							"parameters": {
+								"variable": "IsInventory",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "SelectSlot",
+							"sid": 788099719940004,
+							"parameters": [
+								"InventoryItem.SlotIndex"
+							]
+						}
+					],
+					"sid": 714859837079423
+				}
+			],
+			"isOrBlock": true
 		}
 	],
 	"sid": 575312730885403

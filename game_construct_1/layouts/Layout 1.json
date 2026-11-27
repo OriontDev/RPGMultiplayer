@@ -419,7 +419,7 @@
 							1
 						],
 						"z": 0,
-						"angle": 0
+						"angle": 6.268515566959117
 					}
 				},
 				{
@@ -626,6 +626,59 @@
 						],
 						"z": 0,
 						"angle": 0
+					}
+				},
+				{
+					"type": "Tilemap",
+					"properties": {
+						"initially-visible": true,
+						"tile-width": 32,
+						"tile-height": 32,
+						"tile-x-offset": 0,
+						"tile-y-offset": 0,
+						"tile-x-spacing": 0,
+						"tile-y-spacing": 0,
+						"tile-x-drawing-offset": 0,
+						"tile-y-drawing-offset": 0,
+						"drawing-mode": "top-to-right"
+					},
+					"uid": 83,
+					"sid": 483541608227294,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"ownData": {
+						"tilemapData": {
+							"width": 38,
+							"height": 35,
+							"max-width": 38,
+							"max-height": 35,
+							"data": "1330x0"
+						},
+						"tile-width": 32,
+						"tile-height": 32,
+						"tile-x-offset": 0,
+						"tile-y-offset": 0,
+						"tile-x-spacing": 0,
+						"tile-y-spacing": 0
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1537,
+						"y": -415,
+						"width": 1231,
+						"height": 1142,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0
 					}
 				}
 			],
@@ -1137,7 +1190,7 @@
 							1
 						],
 						"z": 0,
-						"angle": 0
+						"angle": 0.009865150810119072
 					}
 				}
 			],
@@ -1973,6 +2026,40 @@
 								"y": 46.5,
 								"width": 54,
 								"height": 55.00000000000001,
+								"originX": 0.5,
+								"originY": 0.5,
+								"color": [
+									1,
+									1,
+									1,
+									1
+								],
+								"z": 0,
+								"angle": 0
+							}
+						},
+						{
+							"type": "ItemSelectionSquare",
+							"properties": {
+								"initially-visible": false,
+								"initial-animation": "Animation 1",
+								"initial-frame": 0,
+								"enable-collisions": true,
+								"live-preview": false
+							},
+							"uid": 84,
+							"sid": 521940318655411,
+							"tags": "",
+							"instanceVariables": {},
+							"behaviors": {},
+							"materialSurfaceType": "smooth",
+							"showing": true,
+							"locked": false,
+							"world": {
+								"x": 655.5,
+								"y": -433.5,
+								"width": 83,
+								"height": 83,
 								"originX": 0.5,
 								"originY": 0.5,
 								"color": [

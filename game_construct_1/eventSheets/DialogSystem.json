@@ -943,6 +943,16 @@
 					}
 				},
 				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 686952581990289,
+					"parameters": {
+						"variable": "IsMenus",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
 					"id": "compare-instance-variable",
 					"objectClass": "Player",
 					"sid": 387316202592125,
@@ -987,6 +997,16 @@
 						"instance-variable": "NetID",
 						"comparison": 0,
 						"value": "MyNetID"
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 712979701123228,
+					"parameters": {
+						"variable": "IsMenus",
+						"comparison": 0,
+						"value": "0"
 					}
 				}
 			],
