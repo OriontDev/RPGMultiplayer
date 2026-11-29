@@ -88,6 +88,16 @@
 			"sid": 899498825841261
 		},
 		{
+			"eventType": "variable",
+			"name": "CurrentCharacterID",
+			"type": "string",
+			"initialValue": "john",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 349889043163732
+		},
+		{
 			"eventType": "comment",
 			"text": "Start of Layout1 event sheet"
 		},
@@ -2956,6 +2966,51 @@
 						}
 					],
 					"sid": 712437179681119
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-moving",
+							"objectClass": "Player",
+							"sid": 786042174881938,
+							"behaviorType": "8Direction"
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "Player",
+							"sid": 796223007535397,
+							"parameters": {
+								"animation": "Player.CharacterID & \"_run\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 565144278525957
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 851239559479315
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation",
+							"objectClass": "Player",
+							"sid": 641763365154730,
+							"parameters": {
+								"animation": "Player.CharacterID & \"_idle\"",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 191902751656341
 				},
 				{
 					"eventType": "group",
