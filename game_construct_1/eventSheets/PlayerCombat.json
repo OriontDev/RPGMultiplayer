@@ -258,10 +258,10 @@
 								{
 									"id": "set-position",
 									"objectClass": "PlayerWeapon",
-									"sid": 950738253058565,
+									"sid": 634351392277260,
 									"parameters": {
-										"x": "Player.X - 10",
-										"y": "Player.Y + 10"
+										"x": "Player.X - 20",
+										"y": "Player.Y + 20"
 									}
 								}
 							],
@@ -285,10 +285,10 @@
 								{
 									"id": "set-position",
 									"objectClass": "PlayerWeapon",
-									"sid": 632532414617778,
+									"sid": 662445544384389,
 									"parameters": {
-										"x": "Player.X + 10",
-										"y": "Player.Y + 10"
+										"x": "Player.X + 20",
+										"y": "Player.Y + 20"
 									}
 								}
 							],
@@ -347,10 +347,10 @@
 						{
 							"id": "set-position",
 							"objectClass": "PlayerWeapon",
-							"sid": 561701769083836,
+							"sid": 442163908561869,
 							"parameters": {
-								"x": "Player.X - 10",
-								"y": "Player.Y + 10"
+								"x": "Player.X - 20",
+								"y": "Player.Y + 20"
 							}
 						}
 					],
@@ -374,10 +374,10 @@
 						{
 							"id": "set-position",
 							"objectClass": "PlayerWeapon",
-							"sid": 788643027400702,
+							"sid": 467116194196955,
 							"parameters": {
-								"x": "Player.X + 10",
-								"y": "Player.Y + 10"
+								"x": "Player.X + 20",
+								"y": "Player.Y + 20"
 							}
 						}
 					],
@@ -1528,10 +1528,10 @@
 						{
 							"id": "set-position",
 							"objectClass": "PlayerWeapon",
-							"sid": 162738177540424,
+							"sid": 868215985712323,
 							"parameters": {
-								"x": "Player.X - 10",
-								"y": "Player.Y + 10"
+								"x": "Player.X - 20",
+								"y": "Player.Y + 20"
 							}
 						},
 						{
@@ -1563,10 +1563,10 @@
 						{
 							"id": "set-position",
 							"objectClass": "PlayerWeapon",
-							"sid": 178931346661611,
+							"sid": 102893801403785,
 							"parameters": {
-								"x": "Player.X + 10",
-								"y": "Player.Y + 10"
+								"x": "Player.X + 20",
+								"y": "Player.Y + 20"
 							}
 						},
 						{
@@ -2283,19 +2283,19 @@
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 712405519513564,
+									"sid": 982181166093458,
 									"parameters": {
 										"variable": "SpawnX",
-										"value": "Player.X + cos(FireAngle) * ProjectileSpawnDistance"
+										"value": "PlayerWeapon.X + cos(FireAngle) * ProjectileSpawnDistance"
 									}
 								},
 								{
 									"id": "set-eventvar-value",
 									"objectClass": "System",
-									"sid": 732428603980754,
+									"sid": 311700010024163,
 									"parameters": {
 										"variable": "SpawnY",
-										"value": "Player.Y + sin(FireAngle) * ProjectileSpawnDistance"
+										"value": "PlayerWeapon.Y + sin(FireAngle) * ProjectileSpawnDistance"
 									}
 								},
 								{
